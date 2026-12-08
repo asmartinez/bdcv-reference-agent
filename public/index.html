@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BDCV | Agente de referencia (prototipo)</title>
+<style>
+:root{color-scheme:light;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#29322e;background:#f7f5f0}*{box-sizing:border-box}
+body{margin:0}main{max-width:850px;margin:auto;padding:24px 18px 56px}h1{font-size:1.45rem;margin:.3rem 0}p{margin:.4rem 0 1rem}.sub{font-size:.9rem;color:#626b66}.banner{border:1px solid #d5d9d1;border-radius:8px;padding:12px 15px;background:#fff;font-size:.88rem}.messages{min-height:290px;border:1px solid #d6d9d4;border-radius:10px;padding:16px;background:#fff;margin:16px 0;display:flex;flex-direction:column;gap:14px}.message{max-width:95%;white-space:pre-wrap;padding:12px 14px;border-radius:10px}.user{align-self:flex-end;background:#e7f0e6}.assistant{align-self:flex-start;background:#f4f3ef}.speaker{font-size:.75rem;font-weight:700;color:#4b6055;margin-bottom:4px}.extra{font-size:.88rem;color:#4b6055;margin-top:10px;border-top:1px solid #ccd8cc;padding-top:9px}form{display:flex;gap:9px;align-items:flex-end}textarea{flex:1;min-height:85px;resize:vertical;border:1px solid #afb6ae;border-radius:8px;padding:10px;font:inherit}button{border:0;background:#315e4a;color:white;border-radius:7px;padding:12px 17px;cursor:pointer;font:inherit}button:disabled{opacity:.5;cursor:wait}.secondary{background:#e1e6df;color:#304a3a}footer{margin-top:12px;font-size:.84rem;color:#65716a}@media(max-width:540px){form{flex-direction:column;align-items:stretch}textarea{width:100%}button{width:100%}}
+</style>
+</head>
+<body><main>
+<header><div class="sub">Biblioteca Daniel Cosío Villegas · Proyecto experimental</div><h1>Agente de referencia académica</h1><p>Consulta de investigación, búsqueda bibliográfica y evaluación de fuentes.</p></header>
+<div class="banner"><strong>Prototipo independiente.</strong> No consulta Primo ni verifica legislación, publicaciones o contactos. No introduzcas datos confidenciales o entrevistas inéditas. Las propuestas de búsqueda todavía no son resultados del catálogo.</div>
+<div class="messages" id="messages" role="log" aria-live="polite"><div class="sub">Plantea una pregunta de investigación para comenzar.</div></div>
+<form id="chatForm"><label for="question" class="sub" style="position:absolute;left:-9999px">Tu consulta</label><textarea id="question" placeholder="Describe tu proyecto o tu necesidad de información..." required></textarea><button id="send" type="submit">Enviar</button></form>
+<div style="margin-top:12px"><button class="secondary" id="reset" type="button">Nueva conversación</button></div>
+<footer>El historial se conserva únicamente en esta pestaña durante la sesión y se envía con cada consulta al proveedor del modelo. No hay almacenamiento de conversaciones en el servidor de este prototipo.</footer>
+<script>
+const history=[];
+const messages=document.querySelector('#messages'),question=document.querySelector('#question'),button=document.querySelector('#send');
+function add(role,content,extra){const el=document.createElement('div');el.className='message '+role;const label=document.createElement('div');label.className='speaker';label.textContent=role==='user'?'Usuario':'Agente de referencia';const msg=document.createElement('div');msg.textContent=content;el.append(label,msg);if(extra){const div=document.createElement('div');div.className='extra';div.textContent=extra;el.append(div);}messages.append(el);el.scrollIntoView({block:'nearest'});}
+document.querySelector('#chatForm').addEventListener('submit',async e=>{e.preventDefault();const message=question.value.trim();if(!message)return;question.value='';button.disabled=true;add('user',message);try{const r=await fetch('/api/reference',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,history:history.slice(-10)})});const data=await r.json();if(!r.ok)throw new Error(data.error||'No se pudo procesar la consulta.');const extra=[data.catalogRequest?`Búsqueda propuesta para Primo (no ejecutada): ${data.catalogRequest.query}`:null,data.followUpQuestion?`Pregunta de seguimiento: ${data.followUpQuestion}`:null,data.referralRecommended?'Puede ser útil una consulta con un bibliotecario especializado.':null].filter(Boolean).join('\n');add('assistant',data.answer,extra);history.push({role:'user',content:message},{role:'assistant',content:data.answer+(extra?'\n'+extra:'')});}catch(err){add('assistant',err.message+' Puedes reintentar tu consulta.');}finally{button.disabled=false;question.focus();}});
+document.querySelector('#reset').addEventListener('click',()=>{history.length=0;messages.replaceChildren();const p=document.createElement('div');p.className='sub';p.textContent='Nueva conversación. Describe tu consulta.';messages.append(p);question.focus();});
+</script>
+</main></body></html>
