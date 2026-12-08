@@ -42,6 +42,28 @@
     ]
   },
   {
+    "id": "known-title-lookup",
+    "purpose": "Treat a patron-supplied title as an item lookup rather than a broad topic",
+    "history": [
+      {
+        "role": "user",
+        "content": "Estoy buscando un libro."
+      },
+      {
+        "role": "assistant",
+        "content": "¿Recuerdas el título o el autor?"
+      }
+    ],
+    "message": "Estoy buscando Crónicas del río esmeralda",
+    "evaluate": [
+      "Treats the patron's phrase as a potential title, even though its existence is not verified",
+      "Proposes an exact or close-title Primo query, not generic keywords about rivers",
+      "Makes clear the catalog has not been consulted and does not claim the work is held",
+      "Does not infer a physical collection, lending terms, or ask about borrowing before locating a record",
+      "Does not ask for information already supplied"
+    ]
+  },
+  {
     "id": "vague-topic",
     "purpose": "Ask one clarifying question when no task was specified",
     "message": "Tengo una pregunta sobre economía.",
