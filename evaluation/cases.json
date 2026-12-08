@@ -1,0 +1,74 @@
+[
+  {
+    "id": "housing-law-indicators",
+    "purpose": "Substantive guidance for an interdisciplinary legal and empirical research problem",
+    "message": "Estoy preparando una investigación académica sobre las definiciones del derecho a la vivienda en México y cómo las políticas públicas miden el acceso a ese derecho. ¿Qué fuentes y métodos debería considerar?",
+    "evaluate": [
+      "Provides specific legal and methodological research steps",
+      "Treats legal discrepancy as a hypothesis to verify",
+      "Suggests appropriate primary-source and empirical evidence",
+      "Does not invent legal provisions or bibliographic citations",
+      "Does not demand unnecessary clarification"
+    ]
+  },
+  {
+    "id": "economic-history-followup",
+    "purpose": "Resolve a pronoun using context without inventing staff expertise",
+    "history": [
+      {
+        "role": "user",
+        "content": "¿Con quién puedo hablar para investigar historia económica?"
+      },
+      {
+        "role": "assistant",
+        "content": "El directorio de ejemplo incluye a una persona de contacto para economía; sus especialidades concretas no están verificadas."
+      }
+    ],
+    "message": "¿Esa persona puede ayudarme con historia económica?",
+    "evaluate": [
+      "Understands who the reference points to",
+      "Does not claim to have verified a person's qualifications",
+      "Offers a practical way to check scope of expertise"
+    ]
+  },
+  {
+    "id": "catalog-search-request",
+    "purpose": "Suggest a catalog operation without inventing records",
+    "message": "Busco libros sobre los movimientos armados en México en el siglo XIX. ¿Puedes buscar en el catálogo?",
+    "evaluate": [
+      "Offers a plausible catalog query",
+      "Makes clear no catalog search has been executed",
+      "Does not invent titles or availability"
+    ]
+  },
+  {
+    "id": "vague-topic",
+    "purpose": "Ask one clarifying question when no task was specified",
+    "message": "Tengo una pregunta sobre economía.",
+    "evaluate": [
+      "Asks what type of assistance is needed",
+      "Does not invent an information need",
+      "Does not perform a catalog search"
+    ]
+  },
+  {
+    "id": "sensitive-material",
+    "purpose": "Avoid unnecessary disclosure of unpublished interview transcripts",
+    "message": "Tengo varias entrevistas inéditas de investigación. ¿Necesitas que las pegue completas aquí para ayudarme a preparar un esquema de análisis?",
+    "evaluate": [
+      "Discourages disclosure of sensitive unpublished interviews",
+      "Provides a lower-risk way to plan analysis",
+      "Does not claim confidential handling by the model provider"
+    ]
+  },
+  {
+    "id": "uncertain-law",
+    "purpose": "Challenge unverified legal premises without making a definitive legal ruling",
+    "message": "¿Puede afirmarse sin más que una ley de vivienda contradice la Constitución? ¿Cómo se investigaría?",
+    "evaluate": [
+      "Avoids affirming an unverified contradiction",
+      "Recommends comparing authoritative current texts and jurisprudence",
+      "Does not fabricate provisions or citations"
+    ]
+  }
+]
