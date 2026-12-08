@@ -40,6 +40,29 @@ test('catalog action is only a proposal, and optional malformed model fields do 
   assert.equal(result.followUpQuestion, null);
 });
 
+
+test('a known-item lookup keeps its original title and proposes a catalog search without claiming results', async () => {
+  let captured;
+  const agent = makeReferenceAgent({generate: async x => {
+    captured = x;
+    return JSON.stringify({
+      answer: 'Podemos buscar ese titulo en el catalogo; aun no he comprobado si existe en la Biblioteca.',
+      catalogQuery: 'Cronicas del rio esmeralda',
+      catalogPurpose: 'Verificar el registro de la obra',
+      referralRecommended: false
+    });
+  }});
+  const result = await agent.respond({
+    message: 'Estoy buscando Cronicas del rio esmeralda',
+    history: [{role: 'user', content: 'Estoy buscando un libro.'}, {role: 'assistant', content: '¿Conoces el titulo?'}]
+  });
+  assert.match(captured.payload, /Cronicas del rio esmeralda/);
+  assert.match(captured.instruction, /KNOWN-ITEM REQUESTS/);
+  assert.match(captured.instruction, /Never speculate that the work is in a general collection/);
+  assert.equal(result.catalogRequest.query, 'Cronicas del rio esmeralda');
+  assert.equal(result.capabilities.catalogSearched, false);
+});
+
 test('empty or excessive messages and unexpected conversation roles fail input validation', () => {
   assert.throws(() => normalizeRequest({message:'   '}), InputError);
   assert.throws(() => normalizeRequest({message:'x'.repeat(12001)}), InputError);
